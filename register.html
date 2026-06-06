@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-container">
+  <h2>Register</h2>
+
+  <form onsubmit="return validate()">
+
+    <div class="input-group">
+      <label>Full Name</label>
+      <input id="name" type="text" required>
+    </div>
+
+    <div class="input-group">
+      <label>Mobile</label>
+      <input id="mobile" type="tel" required>
+    </div>
+
+    <div class="input-group">
+      <label>Email</label>
+      <input id="email" type="email" required>
+    </div>
+
+    <div class="input-group">
+      <label>Password</label>
+      <input id="password" type="password" required>
+    </div>
+
+    <button type="submit">Register</button>
+
+    <p class="register-text">
+      Already registered? <a href="login.html">Login</a>
+    </p>
+  </form>
+</div>
+
+<script>
+function getUsers() {
+    return JSON.parse(localStorage.getItem("users")) || [];
+}
+
+function validate() {
+    let name = name.value.trim();
+    let mobile = mobile.value.trim();
+    let email = email.value.trim();
+    let password = password.value.trim();
+
+    let users = getUsers();
+
+    if (users.some(u => u.mobile === mobile || u.email === email)) {
+        alert("User already exists");
+        return false;
+    }
+
+    let user = { name, mobile, email, password };
+    users.push(user);
+
+    localStorage.setItem("users", JSON.stringify(users));
+    localStorage.setItem("currentUser", JSON.stringify(user));
+
+    alert("Registration successful");
+    window.location.href = "home2.html";
+    return false;
+}
+</script>
+
+</body>
+</html>

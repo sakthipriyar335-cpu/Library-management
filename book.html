@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Issue Book</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+<div class="login-container">
+    <h2>Issue Book</h2>
+
+    <div class="input-group">
+    <label>Name</label>
+    <input id="username" readonly>
+</div>
+
+<div class="input-group">
+    <label>Mobile</label>
+    <input id="usermobile" readonly>
+</div>
+
+    <label>Book Name</label>
+    <input id="book"><br><br>
+
+    <label>Author</label>
+    <input id="author"><br><br>
+
+    <label>Issue Date</label>
+    <input type="date" id="issueDate"><br><br>
+
+    <label>Return Date</label>
+    <input type="date" id="returnDate" readonly><br><br>
+
+    <button onclick="issueBook()">Issue Book</button>
+
+</div>
+
+<script src="library.js"></script>
+
+</body>
+</html>
